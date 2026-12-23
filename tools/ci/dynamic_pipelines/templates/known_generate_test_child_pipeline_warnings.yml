@@ -1,0 +1,11 @@
+# Known test warnings consumed by the ESP-IDF pytest plugin.
+# no_env_marker_test_cases: List of test cases that do not have environment markers.
+#   each item shall be the test node id, you may check the error message to get the node id.
+no_env_marker_test_cases:
+  - test_examples_security_secure_boot
+  - test_examples_security_secure_boot_corrupt_app_sig
+  - test_examples_security_secure_boot_corrupt_bl_sig
+  - test_examples_security_secure_boot_key_combo
+  - test_examples_security_secure_boot_key_revoke
+  - test_usb_enum
+  - test_usb_ext_port

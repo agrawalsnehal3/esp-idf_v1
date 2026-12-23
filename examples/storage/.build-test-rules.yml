@@ -1,0 +1,135 @@
+# Documentation: .gitlab/ci/README.md#manifest-file-to-control-the-buildtest-apps
+
+examples/storage/bdl/advanced/fatfs_ext_flash:
+  depends_components:
+    - esp_blockdev
+    - esp_blockdev_util
+    - fatfs
+    - vfs
+    - spi_flash
+    - esp_driver_spi
+    - wear_levelling
+  disable:
+    - if: SOC_SPI_EXTERNAL_NOR_FLASH_SUPPORTED != 1
+  disable_test:
+    - if: IDF_TARGET != "esp32"
+      temporary: true
+      reason: lack of runners
+
+examples/storage/bdl/advanced/nvs_ext_flash:
+  depends_components:
+    - esp_blockdev
+    - esp_blockdev_util
+    - nvs_flash
+    - spi_flash
+    - esp_driver_spi
+  disable:
+    - if: SOC_SPI_EXTERNAL_NOR_FLASH_SUPPORTED != 1
+  disable_test:
+    - if: IDF_TARGET != "esp32"
+      temporary: true
+      reason: lack of runners
+
+examples/storage/bdl/basic:
+  depends_components:
+    - esp_blockdev
+    - fatfs
+    - vfs
+    - wear_levelling
+
+examples/storage/custom_flash_driver:
+  depends_components:
+    - spi_flash
+
+examples/storage/emmc:
+  depends_components:
+    - fatfs
+    - sdmmc
+    - esp_driver_sdmmc
+    - esp_driver_sdspi
+  enable:
+    - if: IDF_TARGET in ["esp32s3", "esp32p4"]
+      reason: only support on esp32s3 and esp32p4
+
+examples/storage/generic_partition_bdl:
+  depends_components:
+    - esp_blockdev
+    - esp_blockdev_util
+    - esp_partition
+    - fatfs
+    - vfs
+    - sdmmc
+    - esp_driver_sdmmc
+    - esp_driver_sdspi
+    - esp_driver_spi
+
+examples/storage/partition_api/partition_find:
+  depends_components:
+    - esp_partition
+
+examples/storage/partition_api/partition_mmap:
+  depends_components:
+    - esp_partition
+
+examples/storage/partition_api/partition_ops:
+  depends_components:
+    - esp_partition
+    - spi_flash
+
+examples/storage/parttool:
+  depends_components:
+    - partition_table
+
+examples/storage/perf_benchmark:
+  depends_components:
+    - fatfs
+    - spi_flash
+    - vfs
+    - spiffs
+    - wear_levelling
+  disable:
+    - if: SOC_GPSPI_SUPPORTED != 1
+      temporary: true
+      reason: not supported yet
+
+examples/storage/sd_card/sdmmc:
+  depends_components:
+    - fatfs
+    - sdmmc
+  disable:
+    - if: SOC_SDMMC_HOST_SUPPORTED != 1
+
+examples/storage/sd_card/sdspi:
+  depends_components:
+    - fatfs
+    - sdmmc
+  disable:
+    - if: SOC_GPSPI_SUPPORTED != 1
+
+examples/storage/semihost_vfs:
+  depends_components:
+    - vfs
+
+examples/storage/spi_nand_flash/littlefs:
+  depends_components:
+    - esp_blockdev
+    - vfs
+    - esp_driver_spi
+  disable:
+    - if: SOC_GPSPI_SUPPORTED != 1
+
+examples/storage/spiffs:
+  depends_components:
+    - spiffs
+    - vfs
+
+examples/storage/spiffsgen:
+  depends_components:
+    - spiffs
+    - vfs
+    - mbedtls
+
+examples/storage/wear_levelling:
+  depends_components:
+    - wear_levelling
+    - fatfs

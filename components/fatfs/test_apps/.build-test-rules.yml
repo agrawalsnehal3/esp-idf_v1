@@ -1,0 +1,53 @@
+# Documentation: .gitlab/ci/README.md#manifest-file-to-control-the-buildtest-apps
+
+components/fatfs/test_apps/bdl:
+  depends_components:
+    - esp_blockdev
+    - esp_partition
+    - fatfs
+    - vfs
+
+components/fatfs/test_apps/dyn_buffers:
+
+  depends_components:
+    - fatfs
+
+components/fatfs/test_apps/flash_ro:
+  depends_components:
+    - esp_partition
+    - fatfs
+    - vfs
+  depends_filepatterns:
+    - components/fatfs/test_apps/test_fatfs_common/**/*
+
+components/fatfs/test_apps/flash_wl:
+  depends_components:
+    - esp_partition
+    - fatfs
+    - vfs
+    - wear_levelling
+  depends_filepatterns:
+    - components/fatfs/test_apps/test_fatfs_common/**/*
+
+components/fatfs/test_apps/flash_wl_readonly:
+  depends_components:
+    - esp_partition
+    - fatfs
+    - vfs
+    - wear_levelling
+  depends_filepatterns:
+    - components/fatfs/test_apps/test_fatfs_common/**/*
+
+components/fatfs/test_apps/sdcard:
+  disable:
+    - if: SOC_GPSPI_SUPPORTED != 1
+      temporary: true
+      reason: not supported yet
+  depends_components:
+    - esp_driver_sdmmc
+    - esp_driver_spi
+    - sdmmc
+    - fatfs
+    - vfs
+  depends_filepatterns:
+    - components/fatfs/test_apps/test_fatfs_common/**/*

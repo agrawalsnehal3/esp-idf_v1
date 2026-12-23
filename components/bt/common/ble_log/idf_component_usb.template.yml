@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Espressif Systems (Shanghai) CO LTD
+#
+# SPDX-License-Identifier: CC0-1.0
+#
+# Template for the USB transport (CONFIG_BLE_LOG_PRPH_USB).
+#
+# Equivalent project command: idf.py add-dependency "espressif/esp_tinyusb^2.0.0"
+
+dependencies:
+  espressif/esp_tinyusb: "^2.0.0"

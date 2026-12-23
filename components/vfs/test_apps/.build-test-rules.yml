@@ -1,0 +1,8 @@
+components/vfs/test_apps:
+
+  depends_components:
+    - *common_components
+    - vfs
+    - fatfs
+    - spiffs
+    - console

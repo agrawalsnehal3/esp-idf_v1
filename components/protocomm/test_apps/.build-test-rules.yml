@@ -1,0 +1,5 @@
+# Documentation: .gitlab/ci/README.md#manifest-file-to-control-the-buildtest-apps
+
+components/protocomm/test_apps:
+  depends_components:
+    - protocomm

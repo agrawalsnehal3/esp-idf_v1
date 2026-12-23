@@ -1,0 +1,7 @@
+components/fatfs/host_test:
+  enable:
+    - if: IDF_TARGET == "linux"
+
+components/fatfs/host_test/bdl:
+  enable:
+    - if: IDF_TARGET == "linux"

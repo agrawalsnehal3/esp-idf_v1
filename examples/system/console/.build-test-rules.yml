@@ -1,0 +1,19 @@
+examples/system/console/advanced:
+  depends_components:
+    - *common_components
+    - console
+    - esp_driver_uart
+    - esp_driver_usb_serial_jtag
+    - esp_usb_cdc_rom_console
+    - esp_stdio
+    - vfs
+
+examples/system/console/basic:
+  depends_components:
+    - *common_components
+    - console
+    - esp_driver_uart
+    - esp_driver_usb_serial_jtag
+    - esp_usb_cdc_rom_console
+    - esp_stdio
+    - vfs

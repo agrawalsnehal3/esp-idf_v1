@@ -1,0 +1,22 @@
+# Documentation: .gitlab/ci/README.md#manifest-file-to-control-the-buildtest-apps
+
+
+examples/custom_bootloader/bootloader_extra_dir:
+  depends_components:
+    - *common_components
+    - bootloader_support
+
+examples/custom_bootloader/bootloader_hooks:
+  depends_components:
+    - *common_components
+    - bootloader_support
+
+examples/custom_bootloader/bootloader_multiboot:
+  depends_components:
+    - *common_components
+    - bootloader_support
+
+examples/custom_bootloader/bootloader_override:
+  depends_components:
+    - *common_components
+    - bootloader_support

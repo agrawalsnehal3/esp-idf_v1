@@ -1,0 +1,6 @@
+components/spiffs/test_apps:
+
+  depends_components:
+    - esp_partition
+    - spiffs
+    - vfs
